@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://cwe86aovcludu"]
+
+[ext_resource type="Script" uid="uid://cpku3sbq60mt4" path="res://Scripts/ui.gd" id="1_qdvrb"]
+[ext_resource type="FontFile" uid="uid://c70k2dalj6a1b" path="res://Assets/Fonts/ARCADECLASSIC.TTF" id="2_nf4gj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_htemk"]
+bg_color = Color(0.7372549, 0.59607846, 0.70980394, 0.7137255)
+
+[node name="UI" type="CanvasLayer" unique_id=1172558346]
+script = ExtResource("1_qdvrb")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=119388686]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = -15.0
+offset_right = 3.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=2123143649]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="ScoreLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=752236185]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_nf4gj")
+text = "SCORE: 000000"
+
+[node name="CoinsLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=668589236]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_nf4gj")
+text = "COINS: 000000"
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1747374357]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="CenterContainer" unique_id=2145908830]
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_htemk")
+
+[node name="Label" type="Label" parent="CenterContainer/Panel" unique_id=843507476]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_nf4gj")
+theme_override_font_sizes/font_size = 35
+text = "YOU WIN"
+horizontal_alignment = 1
+vertical_alignment = 1

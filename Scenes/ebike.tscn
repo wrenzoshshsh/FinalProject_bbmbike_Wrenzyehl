@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://busgmvf1141xv"]
+
+[ext_resource type="Texture2D" uid="uid://bpna6ce0o5pp6" path="res://Assets/sprite_5 (2).png" id="1_6sdq2"]
+[ext_resource type="Script" uid="uid://lwa6gshd5mj5" path="res://Scripts/ebike.gd" id="1_ww1mx"]
+[ext_resource type="Texture2D" uid="uid://mfa2jpkkrfvl" path="res://Assets/sprite_2 (3).png" id="2_2n1ev"]
+[ext_resource type="Texture2D" uid="uid://bdegom8178rk" path="res://Assets/sprite_8.png" id="2_ww1mx"]
+[ext_resource type="Texture2D" uid="uid://bfr62uavmidti" path="res://Assets/sprite_13.png" id="3_ba35j"]
+[ext_resource type="Texture2D" uid="uid://eqmtdwychqf1" path="res://Assets/sprite_10.png" id="3_y60yg"]
+[ext_resource type="Texture2D" uid="uid://br0tibxj4mtly" path="res://Assets/sprite_14.png" id="4_0gjvl"]
+[ext_resource type="Texture2D" uid="uid://b8sbignpsexbc" path="res://Assets/sprite_9.png" id="4_7hco0"]
+[ext_resource type="Texture2D" uid="uid://r63txj1y22st" path="res://Assets/sprite_17.png" id="5_2n1ev"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_htemk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_2n1ev")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_y60yg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_7hco0")
+}],
+"loop": 1,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_6sdq2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_ww1mx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ba35j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_0gjvl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_2n1ev")
+}],
+"loop": 1,
+"name": &"ebike_move",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_htemk"]
+size = Vector2(104.75, 70)
+
+[sub_resource type="GDScript" id="GDScript_ba35j"]
+script/source = "extends CollisionShape2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[node name="ebike" type="Area2D" unique_id=1540361330]
+script = ExtResource("1_ww1mx")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=459457384]
+position = Vector2(5.32813, -3.4375014)
+scale = Vector2(0.28125, 0.258709)
+sprite_frames = SubResource("SpriteFrames_htemk")
+animation = &"ebike_move"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=168388746]
+position = Vector2(0.375, 0)
+shape = SubResource("RectangleShape2D_htemk")
+script = SubResource("GDScript_ba35j")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1162045049]
+position = Vector2(0, -7)
+target_position = Vector2(0, 35)
+collision_mask = 17
